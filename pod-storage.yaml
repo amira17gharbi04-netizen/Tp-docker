@@ -1,0 +1,27 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: storage-pod
+spec:
+  containers:
+    - name: storage-container
+      image: nginx
+      env:
+        - name: ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: app-config
+              key: ENVIRONMENT
+        - name: USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: app-secret
+              key: USERNAME
+      volumeMounts:
+        - mountPath: "/data"
+          name: storage-volume
+
+  volumes:
+    - name: storage-volume
+      persistentVolumeClaim:
+        claimName: app-pvc
